@@ -84,6 +84,12 @@ def load_candles(path: str):
             raise SystemExit(f"{path}: candle {i} is missing required field {e}.\nCandle data: {c}")
         except (TypeError, ValueError) as e:
             raise SystemExit(f"{path}: candle {i} has a non-numeric OHLC value ({e}).\nCandle data: {c}")
+    if not candles:
+        raise SystemExit(
+            f"{path}: contains 0 candles, so the chart would have no price data.\n"
+            "Re-run fetch_daily_candles.py with a wider --start/--end range, or "
+            "check that this is the right file for --candles."
+        )
     candles.sort(key=lambda c: c["date"])
     return candles
 
