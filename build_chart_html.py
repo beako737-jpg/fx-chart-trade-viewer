@@ -39,6 +39,12 @@ def main():
             "the merged chart_data.json?"
         )
     data_json = json.dumps(data_obj, ensure_ascii=False, separators=(",", ":"))
+    # __DATA_JSON__ sits inside a <script> block in template.html, so a CSV
+    # value containing "</script" (e.g. a trade id copied verbatim from the
+    # broker export) would otherwise close that tag early and truncate the
+    # page. Escaping "</" is valid inside a JSON string and defuses this
+    # without changing the parsed data.
+    data_json = data_json.replace("</", "<\\/")
 
     template = template_path.read_text(encoding="utf-8")
     if "__DATA_JSON__" not in template:
